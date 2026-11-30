@@ -1,7 +1,7 @@
 import argparse,json
 from .store import db,one
 from . import source,policy,delivery
-HANDLERS={'source':source.seal,'policy':policy.authorize,'revoke':policy.revoke,
+HANDLERS={'source':source.seal,'retire':source.retire,'policy':policy.authorize,'revoke':policy.revoke,
           'deliver':delivery.build,'receive':delivery.receive}
 def run(path,kind,p):
     with db(path) as c:

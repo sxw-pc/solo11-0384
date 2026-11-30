@@ -68,3 +68,10 @@ class CloneTests(unittest.TestCase):
         with db(self.path) as c:
             self.assertIsNone(one(c,'SELECT * FROM clones WHERE id="clone"'))
             self.assertEqual(many(c,'SELECT * FROM clone_rows'),[])
+    def test_delivery_changes_source_retirement_decision(self):
+        self.prepare();ready=self.build()
+        self.assertEqual(run(self.path,'retire',dict(event_id='retire1',id='source',version=1))['active_clones'],['clone'])
+        run(self.path,'receive',dict(event_id='receive',id='receipt',clone_id='clone',tenant='dev',digest=ready['digest']))
+        run(self.path,'revoke',dict(event_id='revoke',id='contract',version=2))
+        retry=run(self.path,'retire',dict(event_id='retire2',id='source',version=1))
+        self.assertEqual(retry['delivered_receipts'],['receipt'])

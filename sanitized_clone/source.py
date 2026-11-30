@@ -19,3 +19,18 @@ def seal(c,p):
         c.execute('INSERT INTO source_labels VALUES(?,?,?,?)',(p['id'],p['version'],field,label))
     record(c,p['id'],'source','sealed',{'version':p['version'],'digest':digest})
     return {'status':'sealed','digest':digest,'rows':len(p['rows'])}
+
+def retire(c,p):
+    source=one(c,'SELECT * FROM sources WHERE id=?',(p['id'],))
+    if not source:return {'status':'rejected','reason':'unknown_source'}
+    if source['version']!=p['version']:
+        return {'status':'rejected','reason':'stale_source_version'}
+    blockers=[r['id'] for r in c.execute('SELECT id FROM clones WHERE source_id=? AND state="ready" ORDER BY id',(p['id'],))]
+    delivered=[r['id'] for r in c.execute('SELECT r.id FROM receipts r JOIN clones c ON c.id=r.clone_id WHERE c.source_id=? AND r.state="delivered" ORDER BY r.id',(p['id'],))]
+    if blockers or delivered:
+        result={'status':'blocked','active_clones':blockers,'delivered_receipts':delivered}
+    else:
+        c.execute('UPDATE sources SET state="retired" WHERE id=?',(p['id'],))
+        result={'status':'retired','active_clones':[],'delivered_receipts':[]}
+    record(c,p['id'],'retire',result['status'],result)
+    return result
