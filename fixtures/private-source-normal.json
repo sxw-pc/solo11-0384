@@ -1,0 +1,29 @@
+{
+  "event_id": "dp-source",
+  "id": "population",
+  "version": 1,
+  "private_statistics": true,
+  "rows": [
+    {
+      "id": "1",
+      "data": {
+        "person": "p1",
+        "kind": "A"
+      }
+    },
+    {
+      "id": "2",
+      "data": {
+        "person": "p1",
+        "kind": "B"
+      }
+    },
+    {
+      "id": "3",
+      "data": {
+        "person": "p2",
+        "kind": "B"
+      }
+    }
+  ]
+}

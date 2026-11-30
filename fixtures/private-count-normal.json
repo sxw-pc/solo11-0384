@@ -1,0 +1,8 @@
+{
+  "event_id": "dp-count",
+  "pool": "p",
+  "tenant": "dev",
+  "source_version": 1,
+  "query": "A",
+  "release_id": "answer-A"
+}

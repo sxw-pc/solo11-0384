@@ -1,0 +1,15 @@
+{
+  "event_id": "dp-pool",
+  "id": "p",
+  "tenant": "dev",
+  "source_id": "population",
+  "person_field": "person",
+  "units": 3,
+  "predicates": [
+    {
+      "id": "A",
+      "field": "kind",
+      "value": "A"
+    }
+  ]
+}
