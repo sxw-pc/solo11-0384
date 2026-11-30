@@ -1,0 +1,21 @@
+{
+  "event_id": "catalog-demo",
+  "id": "demo-format",
+  "tenant": "dev",
+  "field": "account",
+  "domains": [
+    {
+      "entity": "A1",
+      "tokens": [
+        "001",
+        "002"
+      ]
+    },
+    {
+      "entity": "A2",
+      "tokens": [
+        "003"
+      ]
+    }
+  ]
+}

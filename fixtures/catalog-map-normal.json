@@ -1,0 +1,15 @@
+{
+  "event_id": "map-demo",
+  "catalog": "demo-format",
+  "tenant": "dev",
+  "assignments": [
+    {
+      "entity": "A1",
+      "token": "001"
+    },
+    {
+      "entity": "A2",
+      "token": "003"
+    }
+  ]
+}
