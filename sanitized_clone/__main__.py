@@ -4,7 +4,8 @@ from . import source,policy,delivery,catalog,clientbook
 HANDLERS={'source':source.seal,'retire':source.retire,'policy':policy.authorize,'revoke':policy.revoke,
           'deliver':delivery.build,'receive':delivery.receive,
           'catalog':catalog.declare,'catalog-map':catalog.assign,'catalog-inspect':catalog.inspect,
-          'client-consume':clientbook.consume,'client-join':clientbook.join}
+          'catalog-plan':catalog.plan,'catalog-commit':catalog.commit,
+          'client-consume':clientbook.consume,'client-join':clientbook.join,'client-extend':clientbook.extend}
 def run(path,kind,p):
     with db(path) as c:
         prev=one(c,'SELECT * FROM events WHERE id=?',(p['event_id'],))
