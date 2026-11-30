@@ -1,0 +1,1 @@
+{"event_id":"policy","id":"contract-a","version":1,"tenant":"dev-a","source_id":"source-a","fields":{"name":"mask","account":"stable_token","amount":"keep"}}

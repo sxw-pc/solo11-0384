@@ -1,0 +1,7 @@
+[project]
+name = "sanitized-clone"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+sanitized-clone = "sanitized_clone.__main__:main"

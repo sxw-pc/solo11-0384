@@ -1,0 +1,20 @@
+import argparse,json
+from .store import db,one
+from . import source,policy,delivery
+HANDLERS={'source':source.seal,'policy':policy.authorize,'revoke':policy.revoke,
+          'deliver':delivery.build,'receive':delivery.receive}
+def run(path,kind,p):
+    with db(path) as c:
+        prev=one(c,'SELECT * FROM events WHERE id=?',(p['event_id'],))
+        if prev:
+            if json.loads(prev['payload'])!=p:raise ValueError('changed replay')
+            return json.loads(prev['result'])
+        result=HANDLERS[kind](c,p)
+        c.execute('INSERT INTO events VALUES(?,?,?,?)',(p['event_id'],kind,json.dumps(p,sort_keys=True),json.dumps(result,sort_keys=True)))
+        return result
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('command',choices=HANDLERS);ap.add_argument('--fixture',required=True);ap.add_argument('--db',default='sanitized-clone.sqlite')
+    a=ap.parse_args()
+    with open(a.fixture,encoding='utf8') as f:p=json.load(f)
+    print(json.dumps(run(a.db,a.command,p),ensure_ascii=False,sort_keys=True))
+if __name__=='__main__':main()
