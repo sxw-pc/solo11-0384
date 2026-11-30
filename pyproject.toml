@@ -5,3 +5,6 @@ requires-python = ">=3.11"
 
 [project.scripts]
 sanitized-clone = "sanitized_clone.__main__:main"
+
+[tool.setuptools]
+packages = ["sanitized_clone"]
