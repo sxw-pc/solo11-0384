@@ -75,3 +75,7 @@ class CloneTests(unittest.TestCase):
         run(self.path,'revoke',dict(event_id='revoke',id='contract',version=2))
         retry=run(self.path,'retire',dict(event_id='retire2',id='source',version=1))
         self.assertEqual(retry['delivered_receipts'],['receipt'])
+    def test_retired_source_cannot_be_cloned(self):
+        self.prepare()
+        self.assertEqual(run(self.path,'retire',dict(event_id='retire',id='source',version=1))['status'],'retired')
+        self.assertEqual(self.build()['reason'],'unauthorized_or_missing')

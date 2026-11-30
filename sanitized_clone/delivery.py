@@ -15,7 +15,7 @@ def transformed(data,fields,tenant):
 def build(c,p):
     src=one(c,'SELECT * FROM sources WHERE id=?',(p['source_id'],))
     contract=one(c,'SELECT * FROM contracts WHERE id=?',(p['contract_id'],))
-    if not src or not contract or contract['state']!='active' or contract['source_id']!=p['source_id'] or contract['tenant']!=p['tenant']:
+    if not src or src['state']!='sealed' or not contract or contract['state']!='active' or contract['source_id']!=p['source_id'] or contract['tenant']!=p['tenant']:
         return {'status':'rejected','reason':'unauthorized_or_missing'}
     if src['version']!=p['source_version'] or contract['version']!=p['contract_version']:
         return {'status':'rejected','reason':'version_drift'}
